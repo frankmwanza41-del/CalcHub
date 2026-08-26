@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Design tokens — CSS custom properties for off-palette overrides */
+    --color-bg:     #FAF7F0;
+    --color-text:   #1A1A1A;
+    --color-brand:  #1B2A4A;
+    --color-accent: #C89B3C;
+    --color-border: #E2DDD6;
+  }
+
+  html {
+    background-color: var(--color-bg);
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    selection-color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* Selection */
+  ::selection {
+    background-color: #1B2A4A;
+    color: #fff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-ink;
+  }
+}
+
+/* ===========================
+   Custom Scrollbars
+=========================== */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8BFB0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A89F90;
+}
+
+/* ===========================
+   Tabular Monospace Figures
+=========================== */
+.font-mono {
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ===========================
+   AdSense placeholder slots
+=========================== */
+.ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3EFE6;
+  border: 1px dashed #C8BFB0;
+  border-radius: 8px;
+  color: #A89F90;
+  font-size: 11px;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
