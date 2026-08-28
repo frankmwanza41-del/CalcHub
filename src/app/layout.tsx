@@ -3,6 +3,8 @@ import "@/app/globals.css";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { CookieBanner } from "@/components/common/CookieBanner";
+import { BackToTop } from "@/components/common/BackToTop";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
@@ -50,12 +52,25 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="flex flex-col min-h-screen bg-slate-50 text-slate-900 font-sans">
+        {/* Item 9: Skip to Main Content Link for Keyboard Accessibility */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-brand-700 focus:text-white focus:font-bold focus:text-xs focus:rounded-xl focus:shadow-elevated focus:outline-none focus:ring-2 focus:ring-accent-400 transition-all"
+        >
+          Skip to main content
+        </a>
+
         <CurrencyProvider>
           <SiteHeader />
-          <main className="flex-1 w-full">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
+            {children}
+          </main>
           <SiteFooter />
+          <CookieBanner />
+          <BackToTop />
         </CurrencyProvider>
       </body>
     </html>
   );
 }
+

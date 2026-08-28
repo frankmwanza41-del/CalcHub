@@ -16,6 +16,8 @@ import { SalaryTaxCalculator } from "@/components/calculators/SalaryTaxCalculato
 import { PercentageCalculator } from "@/components/calculators/PercentageCalculator";
 import { TipSplitCalculator } from "@/components/calculators/TipSplitCalculator";
 import { CalculatorCard } from "@/components/common/CalculatorCard";
+import { CalculatorPageActions } from "@/components/common/CalculatorPageActions";
+import { FaqAccordion } from "@/components/common/FaqAccordion";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/common/JsonLd";
 import { AdSlot } from "@/components/common/AdSlot";
@@ -134,14 +136,17 @@ export default function CalculatorPage({ params }: { params: { slug: string } })
         ]}
       />
 
-      {/* Page Heading Title */}
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-          {calc.title}
-        </h1>
-        <p className="text-sm text-ink-subtle max-w-3xl leading-relaxed">
-          {calc.description}
-        </p>
+      {/* Page Heading Title & Action Buttons */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            {calc.title}
+          </h1>
+          <p className="text-sm text-ink-subtle max-w-3xl leading-relaxed">
+            {calc.description}
+          </p>
+        </div>
+        <CalculatorPageActions calcTitle={calc.title} />
       </div>
 
       {/* Interactive Calculator Widget */}
@@ -214,18 +219,7 @@ export default function CalculatorPage({ params }: { params: { slug: string } })
               <h2>Frequently Asked Questions</h2>
             </div>
 
-            <div className="flex flex-col gap-4">
-              {calc.faqs.map((faq, idx) => (
-                <div key={idx} className="flex flex-col gap-1">
-                  <h3 className="text-xs sm:text-sm font-bold text-ink">
-                    {faq.question}
-                  </h3>
-                  <p className="text-xs text-ink-subtle leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <FaqAccordion items={calc.faqs} allowMultiple={true} />
           </div>
 
           {/* Sidebar Ad */}

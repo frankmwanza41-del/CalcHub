@@ -79,3 +79,105 @@
   letter-spacing: 0.04em;
   user-select: none;
 }
+
+/* ==============================================
+   Print Stylesheet (@media print) — UX Essential #3
+   ============================================== */
+@media print {
+  /* Reset background and layout for printing */
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide interactive chrome, navigation, footers, ads, and widgets */
+  header,
+  footer,
+  .ad-slot,
+  #cookie-consent-banner,
+  #back-to-top-button,
+  nav,
+  aside,
+  button,
+  .no-print,
+  input[type="range"],
+  .slider-thumb-preset,
+  .hide-on-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Remove heavy shadows, borders, and dark backgrounds for clean printer ink usage */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Keep calculator container clean and full-width */
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Ensure card containers print with clear borders */
+  .border, [class*="rounded-"] {
+    border-color: #d1d5db !important;
+    border-radius: 6px !important;
+  }
+
+  /* Printable primary cards */
+  .bg-slate-900, .bg-slate-950 {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #9ca3af !important;
+  }
+
+  .bg-slate-900 *, .bg-slate-950 * {
+    color: #111827 !important;
+  }
+
+  /* Amortization Table print optimization */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  th, td {
+    border: 1px solid #e5e7eb !important;
+    padding: 6px 8px !important;
+    font-size: 9pt !important;
+  }
+
+  th {
+    background-color: #f3f4f6 !important;
+    font-weight: bold !important;
+  }
+
+  /* Avoid orphan headings */
+  h1, h2, h3, h4 {
+    page-break-after: avoid !important;
+    color: #111827 !important;
+  }
+
+  /* Print link hrefs cleanly where relevant */
+  a[href^="http"]:after {
+    content: "" !important;
+  }
+}
+

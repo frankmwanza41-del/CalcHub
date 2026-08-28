@@ -2,6 +2,7 @@ import React from "react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/common/JsonLd";
 import { AdSlot } from "@/components/common/AdSlot";
+import { FaqAccordion } from "@/components/common/FaqAccordion";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -61,6 +62,7 @@ export default function FAQPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+      {/* FAQPage JSON-LD Structured Data preserved for SEO */}
       <JsonLd schema={faqSchema} />
       <Breadcrumbs items={[{ label: "FAQ" }]} />
 
@@ -76,14 +78,11 @@ export default function FAQPage() {
       {/* Content Ad */}
       <AdSlot id="ad-faq-content" format="leaderboard" />
 
-      <div className="flex flex-col gap-4">
-        {GENERAL_FAQS.map((faq, idx) => (
-          <div key={idx} className="p-6 rounded-2xl bg-white border border-ink-border shadow-card flex flex-col gap-2">
-            <h2 className="text-base font-bold text-ink">{faq.question}</h2>
-            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{faq.answer}</p>
-          </div>
-        ))}
-      </div>
+      {/* Expandable Accordion (UX Essential #8) */}
+      <section aria-label="Frequently Asked Questions list">
+        <FaqAccordion items={GENERAL_FAQS} allowMultiple={true} />
+      </section>
     </div>
   );
 }
+

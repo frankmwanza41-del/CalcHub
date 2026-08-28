@@ -72,6 +72,8 @@ export function LoanRepaymentCalculator() {
     }
   };
 
+  const resultSummaryText = `Loan Repayment Summary: ${formatAmount(actualResult.monthlyPayment + extraPayment)}/month for ${termYears} years. (Principal: ${formatAmount(principal)}, Rate: ${interestRate}%, Total Interest: ${formatAmount(actualResult.totalInterest)})`;
+
   return (
     <div className="flex flex-col gap-8 w-full">
       {/* Top Header Bar inside widget */}
@@ -88,21 +90,53 @@ export function LoanRepaymentCalculator() {
           </div>
         </div>
 
-        <button
-          onClick={copyShareLink}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all active:scale-95"
-        >
-          {copied ? (
-            <>
-              <span className="text-emerald-400 font-bold">Link Copied!</span>
-            </>
-          ) : (
-            <>
-              <Share2 className="w-4 h-4 text-brand-400" />
-              <span>Share Scenario</span>
-            </>
-          )}
-        </button>
+        {/* Calculator Action Toolbar */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-copy-result-loan"
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                navigator.clipboard.writeText(resultSummaryText);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              }
+            }}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 transition-all active:scale-95 min-h-[38px]"
+            title="Copy formatted result summary"
+          >
+            {copied ? (
+              <>
+                <span className="text-emerald-400 font-bold">Copied!</span>
+              </>
+            ) : (
+              <>
+                <span>Copy Result</span>
+              </>
+            )}
+          </button>
+
+          <button
+            id="btn-copy-link-loan"
+            type="button"
+            onClick={copyShareLink}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 transition-all active:scale-95 min-h-[38px]"
+            title="Copy shareable link"
+          >
+            <Share2 className="w-3.5 h-3.5 text-brand-400" />
+            <span>Copy Link</span>
+          </button>
+
+          <button
+            id="btn-print-loan"
+            type="button"
+            onClick={() => typeof window !== "undefined" && window.print()}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 transition-all active:scale-95 min-h-[38px]"
+            title="Print calculation breakdown and amortization schedule"
+          >
+            <span>Print / PDF</span>
+          </button>
+        </div>
       </div>
 
       {/* Main Grid: Inputs Left, Results Right */}

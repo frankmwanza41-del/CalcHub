@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCurrency } from "@/context/CurrencyContext";
 import { CATEGORIES } from "@/data/categories";
 import { Calculator, ShieldCheck, Globe, Heart } from "lucide-react";
+import { NewsletterForm } from "@/components/common/NewsletterForm";
 
 export function SiteFooter() {
   const { currency } = useCurrency();
@@ -14,7 +15,7 @@ export function SiteFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
           {/* Brand Column */}
-          <div className="md:col-span-5 flex flex-col gap-4">
+          <div className="md:col-span-4 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-slate-950 font-bold shadow-glow">
                 <Calculator className="w-5 h-5 text-white" />
@@ -35,7 +36,7 @@ export function SiteFooter() {
           </div>
 
           {/* Quick Categories */}
-          <div className="md:col-span-4 flex flex-col gap-3">
+          <div className="md:col-span-3 flex flex-col gap-3">
             <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
               Calculator Categories
             </h4>
@@ -53,21 +54,32 @@ export function SiteFooter() {
           </div>
 
           {/* Legal / Company Links */}
-          <div className="md:col-span-3 flex flex-col gap-3">
+          <div className="md:col-span-2 flex flex-col gap-3">
             <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
               Platform & Legal
             </h4>
             <div className="flex flex-col gap-1.5 text-xs text-slate-400">
               <Link href="/calculators" className="hover:text-white transition-colors">
-                Full Calculator Directory
+                Calculator Directory
               </Link>
               <Link href="/about" className="hover:text-white transition-colors">
-                About & Precision Methodology
+                About & Precision
               </Link>
               <Link href="/faq" className="hover:text-white transition-colors">
-                Frequently Asked Questions
+                FAQs
               </Link>
             </div>
+          </div>
+
+          {/* Newsletter Signup (UX Essential #7) */}
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+              Stay Updated
+            </h4>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Get notified whenever new multi-currency calculators and features launch.
+            </p>
+            <NewsletterForm variant="dark" />
           </div>
         </div>
 

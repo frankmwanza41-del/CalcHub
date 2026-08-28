@@ -5,6 +5,7 @@ import { useCurrency } from "@/context/CurrencyContext";
 import { CURRENCIES } from "@/data/currencies";
 import { ResultSummaryCard } from "@/components/common/ResultSummaryCard";
 import { ArrowLeftRight, Globe, RefreshCw, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 // Shape of the /api/exchange-rates response
 interface RatesResponse {
@@ -156,20 +157,23 @@ export function CurrencyConverterCalculator() {
           </div>
 
           {/* Exchange Rate — live or manual */}
-          <div className="flex flex-col gap-2 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div className="flex flex-col gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <label className="text-xs font-bold text-slate-700">
                   Exchange Rate (1 {fromCode} =)
                 </label>
                 {fetchStatus === "loading" && (
-                  <Loader2 className="w-3.5 h-3.5 text-slate-400 animate-spin" />
+                  <span className="flex items-center gap-1 text-[11px] text-slate-500">
+                    <Loader2 className="w-3.5 h-3.5 text-brand-500 animate-spin" />
+                    <span>Fetching...</span>
+                  </span>
                 )}
                 {fetchStatus === "success" && !isStale && (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#3F7A5E]" aria-label="Live rate" />
-                )}
-                {(fetchStatus === "error" || isStale) && (
-                  <AlertCircle className="w-3.5 h-3.5 text-[#B4432F]" aria-label="Using last known rate" />
+                  <span className="flex items-center gap-1 text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                    <span>Live Rate</span>
+                  </span>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -181,13 +185,16 @@ export function CurrencyConverterCalculator() {
                   type="button"
                   onClick={() => void fetchRates()}
                   disabled={fetchStatus === "loading"}
-                  className="text-slate-400 hover:text-brand-600 disabled:opacity-40 transition-colors"
+                  className="p-1 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-slate-200 disabled:opacity-40 transition-colors flex items-center gap-1 text-xs"
                   aria-label="Refresh exchange rate"
+                  title="Fetch latest exchange rate"
                 >
-                  <RefreshCw className="w-3.5 h-3.5" />
+                  <RefreshCw className={cn("w-3.5 h-3.5", fetchStatus === "loading" && "animate-spin")} />
+                  <span className="text-[10px] hidden sm:inline">Refresh</span>
                 </button>
               </div>
             </div>
+
             <input
               id="converter-rate"
               type="number"
@@ -195,16 +202,51 @@ export function CurrencyConverterCalculator() {
               value={manualOverride !== null ? manualOverride : (liveRate !== null ? parseFloat(liveRate.toFixed(6)) : "")}
               onChange={(e) => setManualOverride(parseFloat(e.target.value) || 0)}
               placeholder={fetchStatus === "loading" ? "Fetching live rate…" : "Enter rate manually"}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono font-bold text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-lg font-mono font-bold text-slate-900 text-base focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
-            {lastUpdated && (
+
+            {/* Error or Stale Data Visual State Banner (UX Essential #7) */}
+            {fetchStatus === "error" && (
+              <div
+                role="alert"
+                className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2 animate-fade-in"
+              >
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <strong className="block font-bold">Couldn&apos;t fetch live rates</strong>
+                  <span>Showing last known cached rate{lastUpdated ? ` from ${lastUpdated}` : ""}. You can adjust the rate manually or retry.</span>
+                </div>
+                <button
+                  onClick={() => void fetchRates()}
+                  className="px-2 py-1 bg-rose-100 hover:bg-rose-200 rounded text-[11px] font-bold text-rose-900 shrink-0 transition-colors"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            {isStale && fetchStatus !== "error" && (
+              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2 animate-fade-in">
+                <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <span>Showing cached rate (last updated {lastUpdated || "recently"}). Click refresh for latest market data.</span>
+              </div>
+            )}
+
+            {fetchStatus === "success" && !isStale && lastUpdated && (
               <p className="text-[11px] text-slate-400 font-mono">
-                {isStale ? "⚠ Stale — " : ""}Last updated: {lastUpdated}
+                Market rates updated: {lastUpdated}
               </p>
             )}
+
             {manualOverride !== null && (
-              <p className="text-[11px] text-[#B4432F] font-semibold">
-                Manual rate override active. Click <RefreshCw className="inline w-3 h-3" /> to restore live rate.
+              <p className="text-[11px] text-amber-700 font-semibold bg-amber-50 p-2 rounded-lg border border-amber-200 flex items-center justify-between">
+                <span>Manual rate override active.</span>
+                <button
+                  onClick={() => setManualOverride(null)}
+                  className="text-brand-700 hover:underline font-bold text-[11px]"
+                >
+                  Reset to Live Rate
+                </button>
               </p>
             )}
           </div>
