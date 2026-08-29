@@ -58,14 +58,14 @@ export function SliderInput({
   };
 
   return (
-    <div className={cn("flex flex-col gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 transition-colors focus-within:border-brand-500 focus-within:bg-white", className)}>
+    <div className={cn("flex flex-col gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 transition-colors focus-within:border-brand-500 focus-within:bg-white slider-input-container", className)}>
       <div className="flex items-center justify-between gap-3">
-        <label className="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
+        <label className="text-sm font-semibold text-slate-800 flex items-center gap-1.5 print:text-xs print:font-medium">
           {label}
         </label>
         <div className="relative flex items-center">
           {prefix && (
-            <span className="absolute left-3 text-slate-400 font-mono text-sm font-medium select-none">
+            <span className="absolute left-3 print:static print:mr-0.5 text-slate-400 print:text-slate-900 font-mono text-sm print:text-xs font-medium select-none">
               {prefix}
             </span>
           )}
@@ -83,7 +83,7 @@ export function SliderInput({
             )}
           />
           {suffix && (
-            <span className="absolute right-3 text-slate-500 font-sans text-xs font-semibold select-none">
+            <span className="absolute right-3 print:static print:ml-1 text-slate-500 print:text-slate-900 font-sans text-xs print:text-xs font-semibold select-none">
               {suffix}
             </span>
           )}
@@ -91,7 +91,7 @@ export function SliderInput({
       </div>
 
       {/* Slider range */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 hide-on-print no-print">
         <input
           type="range"
           min={min}
@@ -104,7 +104,7 @@ export function SliderInput({
       </div>
 
       {/* Presets and Range labels */}
-      <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+      <div className="flex items-center justify-between text-xs text-slate-500 font-medium slider-presets hide-on-print no-print">
         <span>
           {prefix}
           {min.toLocaleString()}
@@ -136,7 +136,7 @@ export function SliderInput({
         </span>
       </div>
 
-      {helpText && <p className="text-xs text-slate-500">{helpText}</p>}
+      {helpText && <p className="text-xs text-slate-500 slider-help-text hide-on-print no-print">{helpText}</p>}
     </div>
   );
 }

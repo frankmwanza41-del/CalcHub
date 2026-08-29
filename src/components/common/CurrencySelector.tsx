@@ -44,7 +44,7 @@ export function CurrencySelector() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-white/90 backdrop-blur-sm text-slate-800 hover:border-brand-500 hover:bg-white transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-white/90 backdrop-blur-sm text-slate-800 hover:border-brand-500 hover:bg-white hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         aria-label="Select global currency"
       >
         <span className="text-base leading-none">{currency.flag}</span>
@@ -59,7 +59,7 @@ export function CurrencySelector() {
 
       {/* Popover Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-elevated z-50 p-3 animate-fade-in">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-elevated z-50 p-3 animate-dropdown-in origin-top-right">
           {/* Header */}
           <div className="flex items-center gap-2 px-2 pb-2.5 border-b border-slate-100 mb-2">
             <Globe className="w-4 h-4 text-brand-600" />

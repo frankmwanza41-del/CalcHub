@@ -44,7 +44,7 @@ export function CalculatorCard({ calc }: { calc: CalculatorDefinition }) {
   return (
     <Link
       href={`/calculator/${calc.slug}`}
-      className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200/90 shadow-card hover:shadow-elevated hover:border-brand-500/50 transition-all duration-200 overflow-hidden"
+      className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200/90 shadow-card hover:shadow-card-hover hover:-translate-y-1 hover:border-brand-400/50 active:scale-[0.99] transition-all duration-200 ease-out overflow-hidden"
     >
       {calc.featured && (
         <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-500/10 text-brand-700 border border-brand-500/20">
@@ -55,7 +55,7 @@ export function CalculatorCard({ calc }: { calc: CalculatorDefinition }) {
 
       <div>
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-3 rounded-xl bg-brand-50 text-brand-700 border border-brand-100 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-200">
+          <div className="p-3 rounded-xl bg-brand-50 text-brand-700 border border-brand-100 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105 transition-all duration-200">
             <IconComponent className="w-5 h-5" />
           </div>
           <div>

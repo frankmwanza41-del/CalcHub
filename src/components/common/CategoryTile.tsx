@@ -32,9 +32,9 @@ export function CategoryTile({ category, count }: { category: CategoryDefinition
   return (
     <Link
       href={`/category/${category.slug}`}
-      className="group flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-card hover:shadow-elevated hover:border-brand-500/50 transition-all duration-200"
+      className="group flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-card hover:shadow-card-hover hover:-translate-y-1 hover:border-brand-400/50 active:scale-[0.99] transition-all duration-200 ease-out"
     >
-      <div className="p-3.5 rounded-2xl bg-slate-900 text-brand-400 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-200 shrink-0">
+      <div className="p-3.5 rounded-2xl bg-slate-900 text-brand-400 group-hover:bg-brand-600 group-hover:text-white group-hover:scale-105 transition-all duration-200 shrink-0 shadow-sm">
         <IconComponent className="w-6 h-6" />
       </div>
 

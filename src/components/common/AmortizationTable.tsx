@@ -62,7 +62,7 @@ export function AmortizationTable({ monthlySchedule, yearlySchedule }: Amortizat
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 hide-on-print no-print">
           <div className="flex items-center p-1 bg-slate-200/70 rounded-lg text-xs font-semibold">
             <button
               onClick={() => setViewMode("yearly")}
@@ -157,7 +157,7 @@ export function AmortizationTable({ monthlySchedule, yearlySchedule }: Amortizat
 
           {/* Pagination for monthly view */}
           {viewMode === "monthly" && totalPages > 1 && (
-            <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs font-semibold text-slate-600">
+            <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs font-semibold text-slate-600 hide-on-print no-print">
               <span>
                 Page {page} of {totalPages} ({monthlySchedule.length} months)
               </span>

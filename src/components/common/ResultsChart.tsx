@@ -78,7 +78,7 @@ export function ResultsChart({
   };
 
   return (
-    <div className="flex flex-col w-full bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+    <div className="flex flex-col w-full bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm results-chart hide-on-print no-print">
       {(title || subtitle) && (
         <div className="mb-4">
           {title && <h3 className="text-base font-bold text-slate-900">{title}</h3>}

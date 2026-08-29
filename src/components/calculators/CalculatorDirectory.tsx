@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/data/categories";
 import { CalculatorCard } from "@/components/common/CalculatorCard";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { AdSlot } from "@/components/common/AdSlot";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -88,7 +89,9 @@ export function CalculatorDirectory() {
       </div>
 
       {/* Ad slot — directory top */}
-      <AdSlot id="ad-directory-top" format="leaderboard" />
+      <ScrollReveal delay={60}>
+        <AdSlot id="ad-directory-top" format="leaderboard" />
+      </ScrollReveal>
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -97,12 +100,18 @@ export function CalculatorDirectory() {
             No calculators found matching your query
           </div>
         ) : (
-          filteredCalculators.map((calc) => <CalculatorCard key={calc.id} calc={calc} />)
+          filteredCalculators.map((calc, index) => (
+            <ScrollReveal key={calc.id} delay={index * 40} distance={14}>
+              <CalculatorCard calc={calc} />
+            </ScrollReveal>
+          ))
         )}
       </div>
 
       {/* Ad slot — directory bottom */}
-      <AdSlot id="ad-directory-bottom" format="leaderboard" />
+      <ScrollReveal delay={100}>
+        <AdSlot id="ad-directory-bottom" format="leaderboard" />
+      </ScrollReveal>
     </div>
   );
 }

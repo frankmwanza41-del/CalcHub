@@ -68,9 +68,9 @@ export function SiteHeader() {
           <div className="relative group py-2">
             <span className="cursor-pointer hover:text-brand-600 transition-colors flex items-center gap-1">
               Categories
-              <ChevronRight className="w-3.5 h-3.5 rotate-90 text-slate-400 group-hover:text-brand-600 transition-colors" />
+              <ChevronRight className="w-3.5 h-3.5 rotate-90 text-slate-400 group-hover:text-brand-600 group-hover:translate-y-0.5 transition-transform" />
             </span>
-            <div className="absolute left-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-elevated p-2 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-200">
+            <div className="absolute left-0 mt-2 w-64 bg-white rounded-2xl border border-slate-200/90 shadow-elevated p-2 opacity-0 -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 ease-out origin-top-left z-50">
               {CATEGORIES.map((cat) => (
                 <Link
                   key={cat.id}
@@ -96,7 +96,7 @@ export function SiteHeader() {
           {/* Quick Search Button */}
           <button
             onClick={() => setSearchOpen(!searchOpen)}
-            className="flex items-center gap-2 px-3 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 text-slate-500 text-xs font-medium transition-all shadow-xs min-h-[38px]"
+            className="flex items-center gap-2 px-3 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 text-slate-500 text-xs font-medium transition-all duration-150 shadow-xs min-h-[38px]"
             aria-label="Search financial calculators"
           >
             <Search className="w-3.5 h-3.5 text-slate-400" />
@@ -122,8 +122,8 @@ export function SiteHeader() {
 
       {/* Quick Search Modal Drawer */}
       {searchOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-start justify-center pt-16 px-4 animate-fade-in">
-          <div className="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-elevated p-4">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-start justify-center pt-16 px-4 animate-fade-in">
+          <div className="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-elevated p-4 animate-dropdown-in">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
               <div className="flex items-center gap-2 text-brand-700 font-bold text-sm">
                 <Search className="w-4 h-4" />

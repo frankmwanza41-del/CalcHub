@@ -77,7 +77,7 @@ export function LoanRepaymentCalculator() {
   return (
     <div className="flex flex-col gap-8 w-full">
       {/* Top Header Bar inside widget */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-900 text-white shadow-elevated">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-900 text-white shadow-elevated hide-on-print no-print">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30">
             <Sparkles className="w-6 h-6" />

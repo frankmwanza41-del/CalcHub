@@ -6,14 +6,20 @@ import { CalculatorCard } from "@/components/common/CalculatorCard";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/common/JsonLd";
 import { AdSlot } from "@/components/common/AdSlot";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const category = CATEGORIES.find((c) => c.slug === params.slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const category = CATEGORIES.find((c) => c.slug === slug);
   if (!category) return {};
 
   return {
@@ -25,8 +31,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function CategoryPage({ params }: { params: { slug: string } }) {
-  const category = CATEGORIES.find((c) => c.slug === params.slug);
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const category = CATEGORIES.find((c) => c.slug === slug);
   if (!category) return notFound();
 
   const calculators = getCalculatorsByCategory(category.id);
@@ -65,20 +76,26 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      <div className="flex flex-col gap-2 p-6 rounded-3xl bg-slate-900 text-white shadow-elevated">
-        <span className="text-xs font-bold text-brand-300 uppercase tracking-wider">
+      <div className="flex flex-col gap-2 p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white shadow-elevated relative overflow-hidden border border-slate-800">
+        <div
+          className="absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none opacity-20"
+          style={{ background: "radial-gradient(circle, #2e51ac 0%, transparent 70%)" }}
+        />
+        <span className="text-xs font-bold text-accent-400 uppercase tracking-wider relative z-10">
           Category Overview
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white relative z-10">
           {category.title} Calculators
         </h1>
-        <p className="text-sm text-slate-300 max-w-2xl mt-1 leading-relaxed">
+        <p className="text-sm text-slate-300 max-w-2xl mt-1 leading-relaxed relative z-10">
           {category.description}
         </p>
       </div>
 
       {/* Ad slot — category page */}
-      <AdSlot id={`ad-category-${category.slug}`} format="leaderboard" />
+      <ScrollReveal delay={60}>
+        <AdSlot id={`ad-category-${category.slug}`} format="leaderboard" />
+      </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {calculators.length === 0 ? (
@@ -86,7 +103,11 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             No calculators currently listed in this category
           </div>
         ) : (
-          calculators.map((calc) => <CalculatorCard key={calc.id} calc={calc} />)
+          calculators.map((calc, index) => (
+            <ScrollReveal key={calc.id} delay={index * 45} distance={14}>
+              <CalculatorCard calc={calc} />
+            </ScrollReveal>
+          ))
         )}
       </div>
     </div>

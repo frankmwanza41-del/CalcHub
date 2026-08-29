@@ -65,12 +65,19 @@ const config: Config = {
       boxShadow: {
         glow:     "0 0 20px -4px rgba(27, 42, 74, 0.20)",
         "glow-gold": "0 0 20px -4px rgba(200, 155, 60, 0.25)",
+        "glow-gold-lg": "0 8px 30px -4px rgba(200, 155, 60, 0.40)",
+        "glow-brand-lg": "0 8px 30px -4px rgba(46, 81, 172, 0.35)",
         card:     "0 4px 20px -2px rgba(27, 42, 74, 0.06), 0 2px 6px -1px rgba(27, 42, 74, 0.04)",
+        "card-hover": "0 12px 28px -4px rgba(27, 42, 74, 0.09), 0 4px 12px -2px rgba(27, 42, 74, 0.05)",
         elevated: "0 20px 25px -5px rgba(27, 42, 74, 0.10), 0 8px 10px -6px rgba(27, 42, 74, 0.06)",
       },
       animation: {
         "fade-in":  "fadeIn 0.3s ease-in-out",
         "slide-up": "slideUp 0.35s ease-out",
+        "hero-drift-1": "heroDrift1 22s ease-in-out infinite alternate",
+        "hero-drift-2": "heroDrift2 26s ease-in-out infinite alternate",
+        "hero-drift-3": "heroDrift3 18s ease-in-out infinite alternate",
+        "dropdown-in": "dropdownIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards",
       },
       keyframes: {
         fadeIn: {
@@ -80,6 +87,25 @@ const config: Config = {
         slideUp: {
           "0%":   { opacity: "0", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        heroDrift1: {
+          "0%":   { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%":  { transform: "translate3d(35px, -20px, 0) scale(1.06)" },
+          "100%": { transform: "translate3d(-25px, 25px, 0) scale(0.96)" },
+        },
+        heroDrift2: {
+          "0%":   { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%":  { transform: "translate3d(-35px, 25px, 0) scale(1.08)" },
+          "100%": { transform: "translate3d(30px, -15px, 0) scale(0.94)" },
+        },
+        heroDrift3: {
+          "0%":   { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%":  { transform: "translate3d(20px, 25px, 0) scale(1.04)" },
+          "100%": { transform: "translate3d(-20px, -15px, 0) scale(0.98)" },
+        },
+        dropdownIn: {
+          "0%":   { opacity: "0", transform: "scale(0.96) translateY(-4px)" },
+          "100%": { opacity: "1", transform: "scale(1) translateY(0)" },
         },
       },
     },

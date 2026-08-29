@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="flex flex-col min-h-screen bg-slate-50 text-slate-900 font-sans">
+      <body suppressHydrationWarning className="flex flex-col min-h-screen bg-slate-50 text-slate-900 font-sans">
         {/* Item 9: Skip to Main Content Link for Keyboard Accessibility */}
         <a
           href="#main-content"

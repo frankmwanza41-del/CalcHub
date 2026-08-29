@@ -21,6 +21,7 @@ import { FaqAccordion } from "@/components/common/FaqAccordion";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/common/JsonLd";
 import { AdSlot } from "@/components/common/AdSlot";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 import type { Metadata } from "next";
 import { BookOpen, HelpCircle, ArrowRight } from "lucide-react";
 
@@ -43,8 +44,13 @@ export async function generateStaticParams() {
   return CALCULATORS.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const calc = getCalculatorBySlug(params.slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const calc = getCalculatorBySlug(slug);
   if (!calc) return {};
 
   return {
@@ -63,8 +69,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function CalculatorPage({ params }: { params: { slug: string } }) {
-  const calc = getCalculatorBySlug(params.slug);
+export default async function CalculatorPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const calc = getCalculatorBySlug(slug);
   if (!calc) return notFound();
 
   const category = CATEGORIES.find((c) => c.id === calc.category);
@@ -157,7 +168,7 @@ export default function CalculatorPage({ params }: { params: { slug: string } })
       </section>
 
       {/* Server-Rendered SEO Content: How it works & Formula */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start hide-on-print no-print">
         <div className="lg:col-span-8 flex flex-col gap-6 bg-white p-6 sm:p-8 rounded-3xl border border-ink-border shadow-sm">
           <div className="flex items-center gap-2 text-ink font-bold text-lg pb-3 border-b border-ink-border">
             <BookOpen className="w-5 h-5" style={{ color: "#1B2A4A" }} />
@@ -229,27 +240,32 @@ export default function CalculatorPage({ params }: { params: { slug: string } })
 
       {/* Related Calculators */}
       {relatedCalculators.length > 0 && (
-        <section className="flex flex-col gap-4 mt-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-ink">Related Financial Calculators</h2>
-            <Link
-              href="/calculators"
-              className="text-xs font-bold flex items-center gap-1 transition-colors"
-              style={{ color: "#1B2A4A" }}
-            >
-              <span>Explore catalog</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+        <section className="flex flex-col gap-4 mt-4 hide-on-print no-print">
+          <ScrollReveal>
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-bold text-ink">Related Financial Calculators</h2>
+              <Link
+                href="/calculators"
+                className="text-xs font-bold flex items-center gap-1 text-brand-700 hover:text-brand-500 hover:translate-x-0.5 transition-all"
+              >
+                <span>Explore catalog</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {relatedCalculators.map((r) => (
-              <CalculatorCard key={r.id} calc={r} />
+            {relatedCalculators.map((r, index) => (
+              <ScrollReveal key={r.id} delay={index * 50} distance={14}>
+                <CalculatorCard calc={r} />
+              </ScrollReveal>
             ))}
           </div>
 
           {/* Related/Footer Ad */}
-          <AdSlot id="ad-related-footer" format="footer-wide" className="mt-2" />
+          <ScrollReveal delay={120}>
+            <AdSlot id="ad-related-footer" format="footer-wide" className="mt-2" />
+          </ScrollReveal>
         </section>
       )}
     </div>
