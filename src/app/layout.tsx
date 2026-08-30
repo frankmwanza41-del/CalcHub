@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CookieBanner } from "@/components/common/CookieBanner";
 import { BackToTop } from "@/components/common/BackToTop";
+import { Analytics } from "@vercel/analytics/next";
 
 const fontSans = Inter({
   subsets: ["latin"],
@@ -119,6 +120,7 @@ export default function RootLayout({
           <CookieBanner />
           <BackToTop />
         </CurrencyProvider>
+        <Analytics />
       </body>
     </html>
   );
