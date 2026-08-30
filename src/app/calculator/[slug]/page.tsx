@@ -22,6 +22,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/common/JsonLd";
 import { AdSlot } from "@/components/common/AdSlot";
 import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { CalculatorSkeleton } from "@/components/common/CalculatorSkeleton";
 import type { Metadata } from "next";
 import { BookOpen, HelpCircle, ArrowRight } from "lucide-react";
 
@@ -65,6 +66,12 @@ export async function generateMetadata({
       description: calc.description,
       type: "website",
       url: `/calculator/${calc.slug}`,
+      siteName: "CalcHub",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${calc.title} — Any Currency`,
+      description: calc.description,
     },
   };
 }
@@ -94,7 +101,7 @@ export default async function CalculatorPage({
     operatingSystem: "All",
     browserRequirements: "Requires JavaScript",
     description: calc.description,
-    url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/calculator/${calc.slug}`,
+    url: `${process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://calc-hub-kohl.vercel.app"}/calculator/${calc.slug}`,
   };
 
   const breadcrumbSchema = {
@@ -105,13 +112,13 @@ export default async function CalculatorPage({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+        item: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://calc-hub-kohl.vercel.app",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: category?.title || "Calculators",
-        item: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/category/${category?.slug || "loans-debt"}`,
+        item: `${process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://calc-hub-kohl.vercel.app"}/category/${category?.slug || "loans-debt"}`,
       },
       {
         "@type": "ListItem",
@@ -162,7 +169,7 @@ export default async function CalculatorPage({
 
       {/* Interactive Calculator Widget */}
       <section className="bg-white p-6 sm:p-8 rounded-3xl border border-ink-border shadow-card">
-        <React.Suspense fallback={<div className="p-12 text-center text-xs text-ink-faint font-mono animate-pulse">Loading calculator engine...</div>}>
+        <React.Suspense fallback={<CalculatorSkeleton />}>
           <CalculatorComponent />
         </React.Suspense>
       </section>

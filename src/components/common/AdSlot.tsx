@@ -24,10 +24,10 @@ interface AdSlotProps {
 }
 
 const FORMAT_STYLES: Record<AdFormat, React.CSSProperties> = {
-  leaderboard:  { width: "100%", maxWidth: 728, height: 90 },
-  rectangle:    { width: 300, height: 250 },
-  sidebar:      { width: 160, height: 600 },
-  "footer-wide":{ width: "100%", maxWidth: 728, height: 90 },
+  leaderboard:  { width: "100%", maxWidth: 728, minHeight: 90 },
+  rectangle:    { width: "100%", maxWidth: 300, minHeight: 250 },
+  sidebar:      { width: "100%", maxWidth: 160, minHeight: 600 },
+  "footer-wide":{ width: "100%", maxWidth: 728, minHeight: 90 },
 };
 
 const FORMAT_LABELS: Record<AdFormat, string> = {
@@ -41,15 +41,55 @@ export function AdSlot({ id, format, className = "" }: AdSlotProps) {
   const style = FORMAT_STYLES[format];
   const label = FORMAT_LABELS[format];
 
+  const isDev = process.env.NODE_ENV === "development";
+  const isAdSenseEnabled = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true";
+  const adClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "";
+
+  // If live ads are enabled via environment variable
+  if (isAdSenseEnabled) {
+    return (
+      <div
+        id={id}
+        aria-label="Advertisement"
+        className={`ad-slot mx-auto overflow-hidden ${className}`}
+        style={style}
+        role="complementary"
+      >
+        <ins
+          className="adsbygoogle"
+          style={{ display: "block", width: "100%", height: "100%" }}
+          data-ad-client={adClientId}
+          data-ad-slot={id}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </div>
+    );
+  }
+
+  // In local development, show the layout placeholder for debugging
+  if (isDev) {
+    return (
+      <div
+        id={id}
+        aria-label="Advertisement Placeholder"
+        className={`ad-slot-dev mx-auto ${className}`}
+        style={style}
+        role="complementary"
+      >
+        <span>{label}</span>
+      </div>
+    );
+  }
+
+  // In production with no active ad unit: reserve exact space invisibly to prevent CLS
   return (
     <div
       id={id}
-      aria-label="Advertisement"
-      className={`ad-slot mx-auto ${className}`}
-      style={style}
-      role="complementary"
-    >
-      <span>{label}</span>
-    </div>
+      aria-hidden="true"
+      className={`ad-slot-invisible mx-auto ${className}`}
+      style={{ ...style, pointerEvents: "none" }}
+    />
   );
 }
+

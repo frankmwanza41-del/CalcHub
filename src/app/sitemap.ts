@@ -3,7 +3,7 @@ import { CALCULATORS } from "@/data/calculators";
 import { CATEGORIES } from "@/data/categories";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://calc-hub-kohl.vercel.app";
 
   const staticPages: MetadataRoute.Sitemap = [
     {

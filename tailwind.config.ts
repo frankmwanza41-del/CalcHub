@@ -9,6 +9,9 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      screens: {
+        xs: "475px", // above 375/390/430px phones — used by SliderInput for label/input reflow
+      },
       colors: {
         // Primary: Deep Navy — trustworthy, professional fintech
         brand: {
@@ -58,9 +61,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans:    ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
-        heading: ["Plus Jakarta Sans", "Outfit", "system-ui", "sans-serif"],
-        mono:    ["JetBrains Mono", "Fira Code", "Consolas", "monospace"],
+        sans:    ["var(--font-sans)", "Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        heading: ["var(--font-heading)", "Plus Jakarta Sans", "Outfit", "system-ui", "sans-serif"],
+        mono:    ["var(--font-mono)", "JetBrains Mono", "Fira Code", "Consolas", "monospace"],
       },
       boxShadow: {
         glow:     "0 0 20px -4px rgba(27, 42, 74, 0.20)",

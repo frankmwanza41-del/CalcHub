@@ -14,23 +14,37 @@ import { ShieldCheck, Zap, Globe, ArrowRight, Activity } from "lucide-react";
 export default function HomePage() {
   const featuredCalculators = getFeaturedCalculators();
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || "https://calc-hub-kohl.vercel.app";
+
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "CalcHub",
-    url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+    url: baseUrl,
     description:
       "Fast, modern, multi-currency financial calculators for loan repayment, compound interest, mortgage, savings, tax, and budget planning across 50+ world currencies.",
     potentialAction: {
       "@type": "SearchAction",
-      target: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/calculators?search={search_term_string}`,
+      target: `${baseUrl}/calculators?search={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
+  };
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "CalcHub",
+    url: baseUrl,
+    logo: `${baseUrl}/icon.png`,
+    description:
+      "Global multi-currency financial calculation tools for loans, mortgages, investments, retirement, and cash flow planning.",
+    sameAs: [],
   };
 
   return (
     <div className="flex flex-col gap-16 pb-16">
       <JsonLd schema={websiteSchema} />
+      <JsonLd schema={organizationSchema} />
 
       {/* ─── Hero Section with Visual Depth & Ambient Motion ─── */}
       <section className="relative overflow-hidden pt-16 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-brand-900 via-brand-800 to-brand-900">

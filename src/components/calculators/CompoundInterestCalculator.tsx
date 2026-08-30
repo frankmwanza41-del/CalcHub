@@ -1,19 +1,30 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useCurrency } from "@/context/CurrencyContext";
 import { SliderInput } from "@/components/common/SliderInput";
 import { ResultSummaryCard } from "@/components/common/ResultSummaryCard";
 import { ResultsChart } from "@/components/common/ResultsChart";
+import { useUrlParams } from "@/hooks/useUrlParams";
 import { TrendingUp } from "lucide-react";
 
 export function CompoundInterestCalculator() {
   const { formatAmount, currencySymbol } = useCurrency();
+  const { getParamNumber, setParams } = useUrlParams();
 
-  const [principal, setPrincipal] = useState<number>(10000);
-  const [monthlyDeposit, setMonthlyDeposit] = useState<number>(500);
-  const [annualRate, setAnnualRate] = useState<number>(8.0);
-  const [years, setYears] = useState<number>(20);
+  const [principal, setPrincipal] = useState<number>(() => getParamNumber("principal", 10000));
+  const [monthlyDeposit, setMonthlyDeposit] = useState<number>(() => getParamNumber("monthly", 500));
+  const [annualRate, setAnnualRate] = useState<number>(() => getParamNumber("rate", 8.0));
+  const [years, setYears] = useState<number>(() => getParamNumber("years", 20));
+
+  useEffect(() => {
+    setParams({
+      principal,
+      monthly: monthlyDeposit,
+      rate: annualRate,
+      years,
+    });
+  }, [principal, monthlyDeposit, annualRate, years, setParams]);
 
   const calculation = useMemo(() => {
     const months = Math.round(years * 12);

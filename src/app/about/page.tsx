@@ -1,5 +1,5 @@
-import React from "react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/common/JsonLd";
 import { AdSlot } from "@/components/common/AdSlot";
 import { ShieldCheck, Globe, Zap, Calculator } from "lucide-react";
 import type { Metadata } from "next";
@@ -11,11 +11,65 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
+  openGraph: {
+    title: "About CalcHub — Precision Global Financial Calculators",
+    description:
+      "Learn about CalcHub's mission to provide fast, modern, privacy-focused, multi-currency finance calculators across 50+ world currencies.",
+    url: "/about",
+    type: "website",
+    siteName: "CalcHub",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About CalcHub — Precision Global Financial Calculators",
+    description:
+      "Learn about CalcHub's mission to provide fast, modern, privacy-focused, multi-currency finance calculators across 50+ world currencies.",
+  },
 };
 
 export default function AboutPage() {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://calc-hub-kohl.vercel.app";
+
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About CalcHub",
+    description:
+      "CalcHub is a fast, modern, multi-currency financial calculator platform built to provide instant, tactile clarity for personal and business finance decisions.",
+    url: `${baseUrl}/about`,
+    mainEntity: {
+      "@type": "Organization",
+      name: "CalcHub",
+      url: baseUrl,
+      logo: `${baseUrl}/icon.png`,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About",
+      },
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-10">
+      <JsonLd schema={aboutSchema} />
+      <JsonLd schema={breadcrumbSchema} />
       <Breadcrumbs items={[{ label: "About" }]} />
 
       <div className="flex flex-col gap-3">

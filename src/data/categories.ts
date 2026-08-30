@@ -65,8 +65,8 @@ export const CATEGORIES: CategoryDefinition[] = [
     color: "emerald",
   },
   {
-    id: "education",
-    slug: "education",
+    id: "retirement",
+    slug: "retirement",
     title: "Retirement & Future",
     shortDescription: "Retirement readiness projectors and milestone benchmarks.",
     description: "Determine retirement nest egg requirements, nest egg longevity, and monthly spending sustainability.",

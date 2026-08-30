@@ -6,7 +6,7 @@ export type CalculatorCategoryId =
   | "currency-exchange"
   | "business"
   | "real-estate"
-  | "education";
+  | "retirement";
 
 export interface CategoryDefinition {
   id: CalculatorCategoryId;

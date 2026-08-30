@@ -67,7 +67,7 @@ export function AmortizationTable({ monthlySchedule, yearlySchedule }: Amortizat
             <button
               onClick={() => setViewMode("yearly")}
               className={cn(
-                "px-3 py-1 rounded-md transition-all",
+                "px-3 py-2 min-h-[36px] rounded-md transition-all touch-manipulation",
                 viewMode === "yearly" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
               )}
             >
@@ -76,7 +76,7 @@ export function AmortizationTable({ monthlySchedule, yearlySchedule }: Amortizat
             <button
               onClick={() => setViewMode("monthly")}
               className={cn(
-                "px-3 py-1 rounded-md transition-all",
+                "px-3 py-2 min-h-[36px] rounded-md transition-all touch-manipulation",
                 viewMode === "monthly" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
               )}
             >
@@ -86,7 +86,7 @@ export function AmortizationTable({ monthlySchedule, yearlySchedule }: Amortizat
 
           <button
             onClick={exportCSV}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-sm touch-manipulation"
           >
             <Download className="w-3.5 h-3.5" />
             CSV
@@ -94,7 +94,7 @@ export function AmortizationTable({ monthlySchedule, yearlySchedule }: Amortizat
 
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/60 transition-colors"
+            className="p-2 min-h-[36px] min-w-[36px] rounded-lg text-slate-500 hover:bg-slate-200/60 transition-colors touch-manipulation flex items-center justify-center"
           >
             {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
           </button>

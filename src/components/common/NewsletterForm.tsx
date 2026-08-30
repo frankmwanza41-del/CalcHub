@@ -38,13 +38,27 @@ export function NewsletterForm({ className, variant = "dark" }: NewsletterFormPr
     setErrorMessage("");
 
     try {
-      // Simulate newsletter registration API call
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setStatus("error");
+        setErrorMessage(data?.error || "Couldn't complete subscription. Please try again.");
+        return;
+      }
+
       setStatus("success");
       setEmail("");
     } catch {
       setStatus("error");
-      setErrorMessage("Couldn't complete subscription. Please try again in a moment.");
+      setErrorMessage("Couldn't complete subscription. Please check your network and try again.");
     }
   };
 

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -106,6 +104,16 @@
    AdSense placeholder slots
 =========================== */
 .ad-slot {
+  display: block;
+}
+
+.ad-slot-invisible {
+  display: block;
+  background: transparent;
+  border: none;
+}
+
+.ad-slot-dev {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,6 +126,7 @@
   letter-spacing: 0.04em;
   user-select: none;
 }
+
 
 /* ==============================================
    Print Stylesheet (@media print) — Precision Clean Output
@@ -143,6 +152,8 @@
   aside,
   button,
   .ad-slot,
+  .ad-slot-dev,
+  .ad-slot-invisible,
   #cookie-consent-banner,
   #back-to-top-button,
   .no-print,

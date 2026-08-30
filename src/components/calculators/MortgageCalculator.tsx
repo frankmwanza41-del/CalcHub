@@ -1,21 +1,34 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useCurrency } from "@/context/CurrencyContext";
 import { SliderInput } from "@/components/common/SliderInput";
 import { ResultSummaryCard } from "@/components/common/ResultSummaryCard";
 import { ResultsChart } from "@/components/common/ResultsChart";
 import { calculateLoanRepayment } from "@/lib/math/amortization";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 export function MortgageCalculator() {
   const { formatAmount, currencySymbol } = useCurrency();
+  const { getParamNumber, setParams } = useUrlParams();
 
-  const [homePrice, setHomePrice] = useState<number>(400000);
-  const [downPercent, setDownPercent] = useState<number>(20);
-  const [interestRate, setInterestRate] = useState<number>(6.8);
-  const [termYears, setTermYears] = useState<number>(30);
-  const [propertyTaxAnnual, setPropertyTaxAnnual] = useState<number>(4800);
-  const [homeInsuranceAnnual, setHomeInsuranceAnnual] = useState<number>(1800);
+  const [homePrice, setHomePrice] = useState<number>(() => getParamNumber("price", 400000));
+  const [downPercent, setDownPercent] = useState<number>(() => getParamNumber("down", 20));
+  const [interestRate, setInterestRate] = useState<number>(() => getParamNumber("rate", 6.8));
+  const [termYears, setTermYears] = useState<number>(() => getParamNumber("term", 30));
+  const [propertyTaxAnnual, setPropertyTaxAnnual] = useState<number>(() => getParamNumber("tax", 4800));
+  const [homeInsuranceAnnual, setHomeInsuranceAnnual] = useState<number>(() => getParamNumber("ins", 1800));
+
+  useEffect(() => {
+    setParams({
+      price: homePrice,
+      down: downPercent,
+      rate: interestRate,
+      term: termYears,
+      tax: propertyTaxAnnual,
+      ins: homeInsuranceAnnual,
+    });
+  }, [homePrice, downPercent, interestRate, termYears, propertyTaxAnnual, homeInsuranceAnnual, setParams]);
 
   const downAmount = (homePrice * downPercent) / 100;
   const loanPrincipal = Math.max(0, homePrice - downAmount);

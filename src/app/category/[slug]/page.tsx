@@ -22,11 +22,26 @@ export async function generateMetadata({
   const category = CATEGORIES.find((c) => c.slug === slug);
   if (!category) return {};
 
+  const title = `${category.title} Calculators — Any Currency`;
+  const description = category.description;
+
   return {
-    title: `${category.title} Calculators — Any Currency`,
-    description: category.description,
+    title,
+    description,
     alternates: {
       canonical: `/category/${category.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `/category/${category.slug}`,
+      siteName: "CalcHub",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }
@@ -41,6 +56,10 @@ export default async function CategoryPage({
   if (!category) return notFound();
 
   const calculators = getCalculatorsByCategory(category.id);
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://calc-hub-kohl.vercel.app";
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -50,13 +69,13 @@ export default async function CategoryPage({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+        item: baseUrl,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Calculators",
-        item: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/calculators`,
+        item: `${baseUrl}/calculators`,
       },
       {
         "@type": "ListItem",
@@ -66,9 +85,25 @@ export default async function CategoryPage({
     ],
   };
 
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${category.title} Financial Calculators`,
+    description: category.description,
+    numberOfItems: calculators.length,
+    itemListElement: calculators.map((calc, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: calc.title,
+      description: calc.description,
+      url: `${baseUrl}/calculator/${calc.slug}`,
+    })),
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
       <JsonLd schema={breadcrumbSchema} />
+      <JsonLd schema={itemListSchema} />
       <Breadcrumbs
         items={[
           { label: "Calculators", href: "/calculators" },

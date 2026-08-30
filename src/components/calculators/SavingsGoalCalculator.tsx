@@ -1,19 +1,30 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useCurrency } from "@/context/CurrencyContext";
 import { SliderInput } from "@/components/common/SliderInput";
 import { ResultSummaryCard } from "@/components/common/ResultSummaryCard";
 import { ResultsChart } from "@/components/common/ResultsChart";
+import { useUrlParams } from "@/hooks/useUrlParams";
 import { Target } from "lucide-react";
 
 export function SavingsGoalCalculator() {
   const { formatAmount, currencySymbol } = useCurrency();
+  const { getParamNumber, setParams } = useUrlParams();
 
-  const [targetGoal, setTargetGoal] = useState<number>(50000);
-  const [initialDeposit, setInitialDeposit] = useState<number>(5000);
-  const [years, setYears] = useState<number>(5);
-  const [annualReturn, setAnnualReturn] = useState<number>(5.0);
+  const [targetGoal, setTargetGoal] = useState<number>(() => getParamNumber("goal", 50000));
+  const [initialDeposit, setInitialDeposit] = useState<number>(() => getParamNumber("initial", 5000));
+  const [years, setYears] = useState<number>(() => getParamNumber("years", 5));
+  const [annualReturn, setAnnualReturn] = useState<number>(() => getParamNumber("rate", 5.0));
+
+  useEffect(() => {
+    setParams({
+      goal: targetGoal,
+      initial: initialDeposit,
+      years,
+      rate: annualReturn,
+    });
+  }, [targetGoal, initialDeposit, years, annualReturn, setParams]);
 
   const calculation = useMemo(() => {
     const months = Math.round(years * 12);

@@ -248,7 +248,7 @@ export const CALCULATORS: CalculatorDefinition[] = [
     slug: "retirement-calculator",
     title: "Retirement Savings Projector",
     shortTitle: "Retirement Projector",
-    category: "education",
+    category: "retirement",
     description: "Project your retirement nest egg size, monthly sustainable retirement income, and check retirement readiness adjusted for inflation.",
     iconName: "Compass",
     featured: false,

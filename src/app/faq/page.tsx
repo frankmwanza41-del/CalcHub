@@ -12,6 +12,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/faq",
   },
+  openGraph: {
+    title: "Frequently Asked Questions — CalcHub",
+    description:
+      "Find answers to common questions regarding financial formulas, currency switching, mortgage PITI, compound interest, and privacy.",
+    url: "/faq",
+    type: "website",
+    siteName: "CalcHub",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Frequently Asked Questions — CalcHub",
+    description:
+      "Find answers to common questions regarding financial formulas, currency switching, mortgage PITI, compound interest, and privacy.",
+  },
 };
 
 const GENERAL_FAQS = [
@@ -47,6 +61,11 @@ const GENERAL_FAQS = [
 ];
 
 export default function FAQPage() {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://calc-hub-kohl.vercel.app";
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -60,10 +79,29 @@ export default function FAQPage() {
     })),
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: baseUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "FAQ",
+      },
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
-      {/* FAQPage JSON-LD Structured Data preserved for SEO */}
+      {/* FAQPage + BreadcrumbList JSON-LD Structured Data preserved for SEO */}
       <JsonLd schema={faqSchema} />
+      <JsonLd schema={breadcrumbSchema} />
       <Breadcrumbs items={[{ label: "FAQ" }]} />
 
       <div className="flex flex-col gap-2">

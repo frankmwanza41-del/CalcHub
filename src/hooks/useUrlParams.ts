@@ -1,12 +1,21 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useCallback, useRef } from "react";
 
+/**
+ * useUrlParams — syncs calculator inputs with URL query params.
+ *
+ * Uses window.history.replaceState to update the URL silently, which avoids
+ * triggering a full Next.js router re-render on every slider movement.
+ * getParamNumber reads from useSearchParams so it stays SSR-compatible and
+ * correctly populates inputs from the URL on initial mount.
+ */
 export function useUrlParams() {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  // debounce timer ref — prevents hammering history on rapid slider drags
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const getParamNumber = useCallback(
     (key: string, fallback: number): number => {
@@ -19,22 +28,29 @@ export function useUrlParams() {
   );
 
   const setParams = useCallback(
-    (params: Record<string, number | string>) => {
-      const current = new URLSearchParams(Array.from(searchParams.entries()));
+    (params: Record<string, number | string>, debounceMs = 150) => {
+      if (typeof window === "undefined") return;
 
-      Object.entries(params).forEach(([key, value]) => {
-        if (value === undefined || value === null || value === "") {
-          current.delete(key);
-        } else {
-          current.set(key, String(value));
-        }
-      });
+      if (debounceRef.current) clearTimeout(debounceRef.current);
 
-      const search = current.toString();
-      const query = search ? `?${search}` : "";
-      router.replace(`${pathname}${query}`, { scroll: false });
+      debounceRef.current = setTimeout(() => {
+        const current = new URLSearchParams(window.location.search);
+
+        Object.entries(params).forEach(([key, value]) => {
+          if (value === undefined || value === null || value === "") {
+            current.delete(key);
+          } else {
+            current.set(key, String(value));
+          }
+        });
+
+        const search = current.toString();
+        const query = search ? `?${search}` : "";
+        // replaceState keeps the URL in sync without a Next.js navigation event
+        window.history.replaceState(null, "", `${pathname}${query}`);
+      }, debounceMs);
     },
-    [pathname, router, searchParams]
+    [pathname]
   );
 
   return { getParamNumber, setParams, searchParams };
