@@ -62,6 +62,7 @@ export async function POST(req: NextRequest) {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ email, unsubscribed: false }),
+          signal: AbortSignal.timeout(5000),
         });
 
         if (!res.ok) {

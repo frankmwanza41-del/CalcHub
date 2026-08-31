@@ -82,6 +82,7 @@ async function fetchRates(): Promise<RatesPayload> {
   const res = await fetch(url, {
     // Tell Next.js not to use its internal cache — we manage our own.
     cache: "no-store",
+    signal: AbortSignal.timeout(8000), // 8s timeout to prevent hanging serverless function
   });
   if (!res.ok) throw new Error(`open.er-api.com returned HTTP ${res.status}`);
 
